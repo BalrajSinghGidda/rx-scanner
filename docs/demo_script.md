@@ -61,12 +61,13 @@ warns when confidence is below 50%.
 Select `synthetic_aspirin.png`, then `synthetic_metformin.png` if time allows.
 Use these measured smoke-test results:
 
-- Amoxicillin -> Antibiotic, confidence 0.515
-- Aspirin -> Painkiller, confidence 0.730
-- Metformin -> Antidiabetic, confidence 0.657
+- Amoxicillin -> Antibiotic, confidence 0.797
+- Aspirin -> Painkiller, confidence 0.390
+- Metformin -> Antidiabetic, confidence 0.463
 
-Emphasize that these are clearly labelled synthetic demonstrations, not
-patient prescriptions.
+Point out that the last two trigger the below-50% confidence warning. Emphasize
+that these are clearly labelled synthetic demonstrations, not patient
+prescriptions.
 
 ## 2:30-2:50 — Explain the training evidence
 

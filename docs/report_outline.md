@@ -76,9 +76,9 @@ Synthetic end-to-end smoke tests produced:
 
 | Image | Prediction | Confidence |
 |---|---|---:|
-| `synthetic_amoxicillin.png` | Antibiotic | 0.515 |
-| `synthetic_aspirin.png` | Painkiller | 0.730 |
-| `synthetic_metformin.png` | Antidiabetic | 0.657 |
+| `synthetic_amoxicillin.png` | Antibiotic | 0.797 |
+| `synthetic_aspirin.png` | Painkiller | 0.390 |
+| `synthetic_metformin.png` | Antidiabetic | 0.463 |
 
 ## 8. Discussion and failure analysis
 

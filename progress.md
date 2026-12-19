@@ -4,8 +4,8 @@
 
 - Current phase: Phase 5 - Polish and documentation
 - Overall progress: 100%
-- Next action: Rehearse the three-minute demonstration
-- Days left to 3 November 2026: 3
+- Next action: Hand over the working app; no further feature work
+- Deadline: 3 November 2026 has passed; work is maintenance only
 
 ## Checklist
 
@@ -57,10 +57,11 @@
 - Saved evaluation outputs: `reports/metrics.json` and
   `reports/confusion_matrix.png`.
 - Phase 3 includes three clearly labelled synthetic samples because the samples
-  directory had no user-provided images. OCR and prediction smoke tests:
-  `synthetic_amoxicillin.png` -> Antibiotic (0.515),
-  `synthetic_aspirin.png` -> Painkiller (0.730), and
-  `synthetic_metformin.png` -> Antidiabetic (0.657).
+  directory had no user-provided images. Re-verified OCR and prediction smoke
+  tests: `synthetic_amoxicillin.png` -> Antibiotic (0.797),
+  `synthetic_aspirin.png` -> Painkiller (0.390), and
+  `synthetic_metformin.png` -> Antidiabetic (0.463). The last two trigger the
+  below-50% confidence warning.
 - Phase 4 UI implemented in `app.py` with upload/sample selection, permanent
   educational-use banner, side-by-side image display, result cards, and
   low-confidence warnings.
@@ -80,6 +81,10 @@
 
 ## Log
 
+- 2026-12-19: Repaired the local `.venv` Python symlinks and downloaded NLTK
+  stop-words; tests, CLI samples, training, evaluation, and Streamlit run.
+- 2026-12-19: Corrected stale sample confidence figures in README, report
+  outline, and demo script after rebuilding and re-running the saved model.
 - 2026-12-19: Replaced deprecated `use_container_width` with `width="stretch"`
   in the Streamlit image view; AppTest renders all samples without warnings.
 - 2026-12-19: Removed the unused `six` dependency; `pip check` reports no broken

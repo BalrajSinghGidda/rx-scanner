@@ -116,8 +116,9 @@ The final labelled dataset contains 1,371 unique drugs:
 | Antibiotic | 127 |
 | Antidiabetic | 97 |
 
-Synthetic smoke tests produced Antibiotic for amoxicillin (0.515),
-Painkiller for aspirin (0.730), and Antidiabetic for metformin (0.657).
+Synthetic smoke tests produced Antibiotic for amoxicillin (0.797),
+Painkiller for aspirin (0.390), and Antidiabetic for metformin (0.463).
+The last two fall below the 0.50 warning threshold.
 
 ## Project structure
 
