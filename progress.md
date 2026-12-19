@@ -80,6 +80,8 @@
 
 ## Log
 
+- 2026-12-19: Restored tracked file permissions to 644; `setup.sh` remains the
+  only executable script.
 - 2026-10-31: Completed Phase 5 documentation with `docs/demo_script.md`;
   README, report outline, and demo instructions are now committed.
 - 2026-10-31: Added the fresh-clone bootstrap script and documented the
