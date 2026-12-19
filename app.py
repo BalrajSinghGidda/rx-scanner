@@ -115,12 +115,12 @@ def main() -> None:
     original, processed = st.columns(2)
     with original:
         st.subheader("Original")
-        st.image(display_image, use_container_width=True)
+        st.image(display_image, width="stretch")
     with processed:
         st.subheader("Processed (boxes drawn)")
         processed_image = result.vision.annotated if show_boxes else result.vision.gray
         channels = "BGR" if show_boxes else "GRAY"
-        st.image(processed_image, channels=channels, use_container_width=True)
+        st.image(processed_image, channels=channels, width="stretch")
     show_results(result)
 
 

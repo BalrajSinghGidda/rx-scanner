@@ -80,6 +80,8 @@
 
 ## Log
 
+- 2026-12-19: Replaced deprecated `use_container_width` with `width="stretch"`
+  in the Streamlit image view; AppTest renders all samples without warnings.
 - 2026-12-19: Removed the unused `six` dependency; `pip check` reports no broken
   requirements without it.
 - 2026-12-19: Restored tracked file permissions to 644; `setup.sh` remains the
