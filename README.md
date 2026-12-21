@@ -13,9 +13,18 @@ scikit-learn category prediction -> Streamlit dashboard**
 ## What it does
 
 - Accepts a printed medicine box, strip, or typed prescription image.
-- Detects likely text regions with OpenCV.
-- Runs OCR on grayscale, upscaled regions using Tesseract.
-- Cleans OCR output and repairs likely spelling errors with RapidFuzz.
+- Detects likely text regions with OpenCV, removing long table rules so
+  medicine rows in table-style prescriptions are preserved.
+- Runs OCR on grayscale, upscaled regions using Tesseract, with a
+  whole-image fallback when no text boxes are found.
+- Cleans OCR output and repairs likely spelling errors with RapidFuzz
+  against a merged offline vocabulary of 16,080 names (1,371 training drug
+  names plus 14,710 RxNorm ingredient names).
+- Recognises a small demonstration set of brand names (Telvas, Glycomet GP,
+  Atorva) and shows their known active ingredients.
+- Applies a conservative decision gate: only tokens of at least six
+  characters with a fuzzy score of 85 or higher, plus known ingredients,
+  influence the prediction.
 - Predicts one of seven broad categories:
   Painkiller, Antibiotic, Antihistamine / Allergy, Antihypertensive,
   Antidiabetic, Psychiatric, or Contraceptive.
@@ -59,6 +68,7 @@ Git.
 
 ```bash
 python -m train.build_dataset
+python -m train.build_vocabulary   # refresh RxNorm ingredient names
 python -m train.train_model
 python -m train.evaluate
 ```
@@ -68,6 +78,8 @@ Generated artifacts:
 - `data/processed/drug_categories.csv`
 - `models/model.joblib`
 - `models/vocab.json`
+- `models/rxnorm_vocab.json`
+- `models/brand_ingredients.json` (three demonstration brands)
 - `reports/condition_counts.csv`
 - `reports/metrics.json`
 - `reports/confusion_matrix.png`
@@ -120,6 +132,11 @@ Synthetic smoke tests produced Antibiotic for amoxicillin (0.797),
 Painkiller for aspirin (0.390), and Antidiabetic for metformin (0.463).
 The last two fall below the 0.50 warning threshold.
 
+Per-class F1 is strongest for Antidiabetic (0.809) and Antihypertensive
+(0.772) and weakest for Psychiatric (0.494); see `reports/metrics.json` and
+`reports/confusion_matrix.png`. A majority-class baseline (always
+Painkiller) would score about 0.305 accuracy on the same hold-out set.
+
 ## Project structure
 
 ```text
@@ -130,6 +147,7 @@ src/nlp.py                 cleaning and fuzzy matching
 src/predict.py             saved-model inference
 src/pipeline.py            plain-Python end-to-end pipeline
 train/build_dataset.py     condition cleaning and label construction
+train/build_vocabulary.py  RxNorm ingredient vocabulary download
 train/train_model.py       model comparison and saving
 train/evaluate.py          metrics and confusion matrix
 data/samples/              synthetic demonstration images
@@ -149,5 +167,13 @@ docs/                      report and demonstration materials
 - The classifier predicts a category from drug-name evidence; it does not
   validate prescriptions, dosage, interactions, or patient safety.
 - Confidence is a model score, not medical certainty.
+- No measured end-to-end accuracy: the planned 15-20 image benchmark with
+  ground-truth text has not been completed, and model scores exclude OCR
+  errors.
+- The brand table holds only three demonstration brands; many regional
+  brand names are absent.
+- The model and vocabulary are reloaded on each analysis, and no latency
+  benchmark was recorded.
 - Future improvements include a larger verified regional vocabulary, a
-  measured OCR benchmark, better document layout handling, and human review.
+  measured OCR benchmark, model/vocabulary caching, better document layout
+  handling, and human review.
